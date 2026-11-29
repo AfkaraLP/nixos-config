@@ -10,6 +10,17 @@ let
       options.nixos.expr =
         ''(builtins.getFlake "/etc/nixos").nixosConfigurations.nixos.options'';
     };
+    language = [{
+      name = "bend";
+      scope = "source.bend";
+      file-types = [ "bend" ];
+      comment-token = "#";
+      indent = {
+        tab-width = 2;
+        unit = "  ";
+      };
+      grammar = "python";
+    }];
   };
 in {
 
@@ -41,4 +52,18 @@ in {
     }; # settings
     languages = helix-lsp-config;
   };
+
+  # Bend has no tree-sitter grammar: borrow Python's, add Bend keywords/types.
+  xdg.configFile."helix/runtime/queries/bend/highlights.scm".text = ''
+    ; inherits: python
+
+    ((identifier) @keyword
+      (#any-of? @keyword "law" "type" "do" "exs" "where"))
+
+    ((identifier) @type.builtin
+      (#any-of? @type.builtin "Type" "Data" "Kind" "Quant"))
+
+    ((identifier) @type
+      (#match? @type "^[A-Z]"))
+  '';
 }
