@@ -128,6 +128,7 @@ in {
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      "inode/directory" = [ "org.kde.dolphin.desktop" ];
       "text/html" = [ "glide.desktop" ];
       "application/xhtml+xml" = [ "glide.desktop" ];
       "x-scheme-handler/http" = [ "glide.desktop" ];

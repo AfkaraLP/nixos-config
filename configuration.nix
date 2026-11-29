@@ -7,11 +7,11 @@
 let
   omp = pkgs.stdenvNoCC.mkDerivation {
     pname = "omp";
-    version = "18.13.0";
+    version = "19.3.0";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/can1357/oh-my-pi/releases/download/v18.13.0/omp-linux-x64";
-      hash = "sha256-eG9fdlIHnZciR+MRK6qoKOyHqufEw+rSDpl7e0yZ2V8=";
+      url = "https://github.com/can1357/oh-my-pi/releases/download/v19.3.0/omp-linux-x64";
+      hash = "sha256-QmwIEhI30wCRKuhjWbw9XFb+tS4LiyFZ1+x4JGj67ZY=";
     };
 
     dontUnpack = true;
@@ -199,6 +199,7 @@ in
       wl-clipboard
       easyeffects
       jujutsu
+      kdePackages.dolphin # default file explorer
       (import ./llama-dspine.nix {
         inherit pkgs;
         llamaCuda = (llama-cpp.override { cudaSupport = true; }).overrideAttrs (old: {
