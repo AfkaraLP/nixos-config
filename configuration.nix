@@ -62,6 +62,7 @@ in
     };
     dhcpcd.wait = "background";
     nameservers = [ "1.1.1.1" "9.9.9.9" ];
+    firewall.interfaces."tailscale0".allowedTCPPorts = [ 22 ];
   }; # networking
 
   time.timeZone = "Europe/Berlin";
@@ -75,6 +76,12 @@ in
     description = "afkara";
     extraGroups = [ "networkmanager" "wheel" "scanner" "lp" "dialout" ];
     packages = with pkgs; [ ];
+    openssh.authorizedKeys.keys = pkgs.lib.splitString "\n" (
+      pkgs.lib.removeSuffix "\n" (builtins.readFile (builtins.fetchurl {
+        url = "https://github.com/AfkaraLP.keys";
+        sha256 = "0zwgvs6mfva4ilh40r3zvdvwh2ladfi0w91x7bq9shpnj6zvpjpf";
+      }))
+    );
   }; # users.users.afkara
 
   services = {
@@ -86,6 +93,15 @@ in
       openFirewall = true;
     };
     tailscale = { enable = true; };
+
+    openssh = {
+      enable = true;
+      openFirewall = false;
+      settings = {
+        PasswordAuthentication = false;
+        PermitRootLogin = "no";
+      };
+    };
     flatpak.enable = true;
     fwupd.enable = true;
     udev.packages = with pkgs; [ via sane-backends ];
