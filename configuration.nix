@@ -94,6 +94,12 @@ in
       openFirewall = true;
     };
     tailscale = { enable = true; };
+    sunshine = {
+      enable = true;
+      openFirewall = true;
+      # No capSysAdmin: KMS capture hangs against the running compositor (DRM
+      # master); Sunshine's wlr-screencopy capture works without it.
+    };
 
     openssh = {
       enable = true;
@@ -182,6 +188,9 @@ in
       };
     };
   }; # services
+
+  # Sunshine's NVENC needs libcuda.so.1, which lives outside Nix rpaths.
+  systemd.user.services.sunshine.environment.LD_LIBRARY_PATH = "/run/opengl-driver/lib";
 
   nixpkgs.config.allowUnfree = true;
 
