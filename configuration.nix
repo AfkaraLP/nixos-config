@@ -70,6 +70,7 @@ in
   i18n.defaultLocale = "en_US.UTF-8";
 
   security.rtkit.enable = true;
+  security.sudo.wheelNeedsPassword = false;
 
   users.users.afkara = {
     isNormalUser = true;
