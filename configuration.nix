@@ -246,6 +246,8 @@ in
       })
       mangohud
       opencode
+      ansible
+      opentofu
     ]; # systemPackages
 
     variables = {
