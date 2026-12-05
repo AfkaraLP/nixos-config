@@ -254,6 +254,8 @@ in
       NIXOS_OZONE_WL = "1";
       GBM_BACKEND = "nvidia-drm";
       __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+      # bwrap/FHS apps (Lunar Client) get an empty /etc, hiding /etc/egl; without this NVIDIA EGL has no Wayland platform and they fall back to llvmpipe
+      __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = "/run/opengl-driver/share/egl/egl_external_platform.d";
       NVD_BACKEND = "direct";
       LIBVA_DRIVER_NAME = "nvidia";
     }; # variables
