@@ -216,7 +216,13 @@ in
       iw
       tldr
       tesseract
-      lunar-client
+      # FHS sandbox hides /etc/egl, so NVIDIA EGL has no Wayland platform -> llvmpipe
+      (symlinkJoin {
+        name = "lunar-client";
+        paths = [ lunar-client ];
+        nativeBuildInputs = [ makeWrapper ];
+        postBuild = "wrapProgram $out/bin/lunarclient --set __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS /run/opengl-driver/share/egl/egl_external_platform.d";
+      })
       killall
       nixd
       nixfmt
