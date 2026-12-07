@@ -34,10 +34,9 @@
   # Boot optimizations
   boot = {
     # Steam Frame's 28de:2432 adapter needs the in-tree rtw89_8852cu driver.
-    kernelPackages = pkgs.linuxPackages_7_2;
-    extraModulePackages = [
-      (config.boot.kernelPackages.callPackage ./btusb-rtl8761bu.nix { })
-    ];
+    kernelPackages = pkgs.linuxPackages_latest;
+    # btusb-rtl8761bu module dropped 2026-12-07: both its fixes (ext-scan quirk
+    # drop for 0bda:a728, event/ACL ordering) are upstream in 7.3's btusb_main.c.
     extraModprobeConfig = ''
       options cfg80211 ieee80211_regdom=DE
     '';

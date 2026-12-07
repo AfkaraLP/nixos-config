@@ -21,6 +21,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # llama-cpp-dspine (llama-dspine.nix) patches target llama.cpp 0.8.0; newer
+    # nixpkgs ships 1.1.0, so its sources stay pinned to the last nixpkgs that
+    # packaged 0.8.0 until the patches are ported.
+    llama-nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
+
   }; # inputs
 
   outputs = { self, nixpkgs, home-manager, glide-browser, ... }@inputs:

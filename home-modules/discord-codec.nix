@@ -1,4 +1,4 @@
-{ lib, rustPlatform, fetchFromGitHub, pkg-config, ffmpeg_8, python3, discord }:
+{ lib, rustPlatform, fetchFromGitHub, pkg-config, ffmpeg_8, python3, discord, aws-lc }:
 
 rustPlatform.buildRustPackage {
   pname = "discord-stream-codec";
@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage {
   cargoHash = "sha256-gsjPXDikhTdskRd8l2J3xXCKFizjONOU9i4eSyr3dVQ=";
 
   nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
-  buildInputs = [ ffmpeg_8 ];
+  buildInputs = [ ffmpeg_8 aws-lc ];
   cargoBuildFlags = [ "--lib" "--bin" "decoder_check" ];
   # Upstream tests assume Fedora paths and silently skip on NixOS.
   doCheck = false;
