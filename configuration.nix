@@ -257,6 +257,9 @@ in
       opencode
       ansible
       opentofu
+      # Paseo: daemon + CLI and the Electron desktop app (pinned in flake.nix)
+      inputs.paseo.packages.x86_64-linux.paseo
+      inputs.paseo.packages.x86_64-linux.desktop
     ]; # systemPackages
 
     variables = {

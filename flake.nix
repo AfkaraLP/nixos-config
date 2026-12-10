@@ -26,6 +26,12 @@
     # packaged 0.8.0 until the patches are ported.
     llama-nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
 
+    # Paseo (coding-agent orchestrator); bump the tag to update.
+    paseo = {
+      url = "github:getpaseo/paseo/v0.20.3";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   }; # inputs
 
   outputs = { self, nixpkgs, home-manager, glide-browser, ... }@inputs:

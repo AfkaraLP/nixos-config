@@ -228,6 +228,27 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
+    "paseo": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796795283,
+        "narHash": "sha256-4DkUx2/CtXIFj1meyvE6OOHlTHArQSOBmSFc9LkL4Lo=",
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "rev": "8fab148489763598fcc7fbf32ec7c0b035861592",
+        "type": "github"
+      },
+      "original": {
+        "owner": "getpaseo",
+        "ref": "v0.20.3",
+        "repo": "paseo",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "glide-browser": "glide-browser",
@@ -235,6 +256,7 @@
         "llama-nixpkgs": "llama-nixpkgs",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_3",
+        "paseo": "paseo",
         "spicetify-nix": "spicetify-nix",
         "wine-native-dnd": "wine-native-dnd"
       }
