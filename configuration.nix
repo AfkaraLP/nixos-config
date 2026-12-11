@@ -5,6 +5,8 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
+  # t3code 0.1.15 from NixOS/nixpkgs#589125; drop once it is merged.
+  t3code = pkgs.callPackage ./pkgs/t3code/package.nix { };
   omp = pkgs.stdenvNoCC.mkDerivation {
     pname = "omp";
     version = "19.3.0";
