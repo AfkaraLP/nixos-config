@@ -210,6 +210,7 @@ in
       omp
       claude-code
       gh
+      infisical
       usbutils
       iw
       tldr
