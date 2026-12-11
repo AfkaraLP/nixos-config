@@ -73,6 +73,10 @@ in
   security.rtkit.enable = true;
   security.sudo.wheelNeedsPassword = false;
 
+  # Secret Service for t3code (Electron safeStorage) and the infisical CLI;
+  # Unlocked at login via pam_oo7 (greetd includes the login PAM stack).
+  services.oo7.enable = true;
+
   users.users.afkara = {
     isNormalUser = true;
     description = "afkara";
