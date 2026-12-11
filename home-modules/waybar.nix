@@ -1,6 +1,13 @@
 { config, pkgs, lib, ... }:
 
-{
+let
+  dadJoke = pkgs.writeShellScript "dadJoke" ''
+    joke=$(${pkgs.curl}/bin/curl -sf -H "Accept: text/plain" https://icanhazdadjoke.com/ | tr -d '\r\n')
+    mkdir -p ~/.tmp
+    printf '%s\n' "$joke" > ~/.tmp/waybar-dadjoke.txt
+    printf '%s\n' "$joke"
+  '';
+in {
   programs.waybar = {
     enable = true;
     settings = {
@@ -16,12 +23,6 @@
         modules-right = [ "wireplumber" "clock" ];
 
         wireplumber = {
-          configPackages = [
-            (pkgs.writeTextDir
-              "share/wireplumber/wireplumber.conf.d/11-bluetooth-policy.conf" ''
-                wireplumber.settings = { bluetooth.autoswitch-to-headset-profile = false }
-              '')
-          ];
           format = "{volume}%";
           format-muted = "ded";
           on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
@@ -78,24 +79,12 @@
 
         "custom/dadJoke" = {
           format = "My Dad Once Said: {}";
-          interval = 10;
+          interval = 300;
           max-length = 110;
-          exec = pkgs.writeShellScript "dadJoke" ''
-                  # joke=$(curl -H "Accept: text/plain" https://icanhazdadjoke.com/ | sed -z 's/[\n\r]+/, /g')
-                  joke=$(curl -H "Accept: text/plain" https://icanhazdadjoke.com/ | tr -d '\n' | tr -d '\r')
-            	    mkdir -p ~/.tmp
-            	    touch ~/.tmp/waybar-dadjoke.txt
-            	    echo "$joke" > ~/.tmp/waybar-dadjoke.txt
-            	    echo "$joke"
-          '';
-          on-click-left = pkgs.writeShellScript "dadJokeReroll" ''
-                  # joke=$(curl -H "Accept: text/plain" https://icanhazdadjoke.com/ | sed -z 's/[\n\r]+/, /g')
-                  joke=$(curl -H "Accept: text/plain" https://icanhazdadjoke.com/ | tr -d '\n' | tr -d '\r')
-            	    mkdir -p ~/.tmp
-            	    touch ~/.tmp/waybar-dadjoke.txt
-            	    echo "$joke" > ~/.tmp/waybar-dadjoke.txt
-            	    echo "$joke"
-            	  '';
+          exec = dadJoke;
+          # Re-run the module's exec for a new joke.
+          signal = 8;
+          on-click = "pkill -RTMIN+8 waybar";
           on-click-right = pkgs.writeShellScript "dadJokeCopy"
             "  cat ~/.tmp/waybar-dadjoke.txt | wl-copy\n";
         }; # "custom/dadJoke"
@@ -128,7 +117,7 @@
       }
 
       /* middle */
-      #middle, #custom-gpu {
+      #custom-gpu {
         background-color: rgba(0,0,0,0.5);
         border: solid 2px rgba(58,58,58,0.66);
         border-radius: 0px 0px 0px 0px;

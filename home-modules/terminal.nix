@@ -1,6 +1,10 @@
-{ config, pkgs, lib, unstablePkgs, ... }:
+{ config, pkgs, lib, ... }:
 
-let devenvHook = "${pkgs.devenv}/bin/devenv hook nu";
+let
+  # Generated once at build time instead of on every shell start.
+  devenvHook = pkgs.runCommand "devenv-hook.nu" { } ''
+    HOME="$TMPDIR" ${pkgs.devenv}/bin/devenv hook nu > "$out"
+  '';
 in {
   programs = {
     zellij.enable = true;
@@ -25,9 +29,7 @@ in {
       settings = { show_banner = false; };
 
       extraEnv = ''
-        mkdir ($nu.data-dir | path join "vendor/autoload/")
-        ${devenvHook} | save -f ($nu.data-dir | path join 'vendor/autoload/devenv.nu')
-        source ($nu.data-dir | path join 'vendor/autoload/devenv.nu') 
+        source ${devenvHook}
         $env.EDITOR = 'hx'
         $env.PATH = ($env.PATH | append /home/afkara/.cargo/bin)
       '';
@@ -43,12 +45,11 @@ in {
       enable = true;
       extraConfig = ''
             local config = wezterm.config_builder()
-        	  enable_wayland = false
 
             config.default_prog = { "nu" }
 
             config.color_scheme = 'Catppuccin Mocha'
-         	  config.font = wezterm.font('VictorMono Nerd Font', { weight = 'Bold' })
+            config.font = wezterm.font('VictorMono Nerd Font', { weight = 'Bold' })
             config.font_size = 12.0
             config.hide_tab_bar_if_only_one_tab = true
             config.window_background_opacity = 0.5

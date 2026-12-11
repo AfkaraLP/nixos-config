@@ -83,14 +83,6 @@ let
     startupNotify = true;
     extraConfig.StartupWMClass = "fl64.exe";
   };
-
-  wallpaperConfig = {
-    default = {
-      path = "/home/afkara/wallpapers";
-      duration = "1m";
-      sorting = "random";
-    }; # default
-  }; # wallpaperConfig
 in {
   home.username = "afkara";
   home.homeDirectory = "/home/afkara";
@@ -117,9 +109,6 @@ in {
   xdg.configFile."hypr/config/fl-studio.lua".source =
     ./home-modules/assets/fl-studio.lua;
 
-  xdg.configFile."wpaperd/wallpaper.toml".source =
-    (pkgs.formats.toml { }).generate "wallpaper_config_afkara" wallpaperConfig;
-
   # Use SteamVR's live manifest so OpenXR follows Steam-managed runtime updates.
   xdg.configFile."openxr/1/active_runtime.json".source =
     config.lib.file.mkOutOfStoreSymlink
@@ -143,7 +132,11 @@ in {
   services = {
     wpaperd = {
       enable = true;
-      settings = { };
+      settings.default = {
+        path = "/home/afkara/wallpapers";
+        duration = "1m";
+        sorting = "random";
+      };
     }; # wpaperd
   }; # services
 

@@ -1,5 +1,5 @@
 {
-  description = "A very basic flake";
+  description = "NixOS configuration for the desktop";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -11,9 +11,15 @@
 
     glide-browser.url = "github:glide-browser/glide.nix";
 
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    nixcord.url = "github:kaylorben/nixcord";
+    nixcord = {
+      url = "github:kaylorben/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Wine -> native file drags for FL Studio; local checkout until published.
     wine-native-dnd = {
@@ -21,18 +27,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # llama-cpp-dspine (llama-dspine.nix) patches target llama.cpp 0.8.0; newer
-    # nixpkgs ships 1.1.0, so its sources stay pinned to the last nixpkgs that
-    # packaged 0.8.0 until the patches are ported.
-    llama-nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
-
   }; # inputs
 
-  outputs = { self, nixpkgs, home-manager, glide-browser, ... }@inputs:
+  outputs = { nixpkgs, home-manager, ... }@inputs:
 
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
     in {
 
       nixosConfigurations = {

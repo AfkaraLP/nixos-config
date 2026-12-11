@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   omp = pkgs.stdenvNoCC.mkDerivation {
@@ -60,7 +60,6 @@ in
         };
       };
     };
-    dhcpcd.wait = "background";
     nameservers = [ "1.1.1.1" "9.9.9.9" ];
     firewall.interfaces."tailscale0".allowedTCPPorts = [ 22 ];
   }; # networking
@@ -77,8 +76,8 @@ in
     description = "afkara";
     extraGroups = [ "networkmanager" "wheel" "scanner" "lp" "dialout" ];
     packages = with pkgs; [ ];
-    openssh.authorizedKeys.keys = pkgs.lib.splitString "\n" (
-      pkgs.lib.removeSuffix "\n" (builtins.readFile (builtins.fetchurl {
+    openssh.authorizedKeys.keys = lib.splitString "\n" (
+      lib.removeSuffix "\n" (builtins.readFile (builtins.fetchurl {
         url = "https://github.com/AfkaraLP.keys";
         sha256 = "0zwgvs6mfva4ilh40r3zvdvwh2ladfi0w91x7bq9shpnj6zvpjpf";
       }))
@@ -86,7 +85,6 @@ in
   }; # users.users.afkara
 
   services = {
-    saned.enable = false;
     avahi = {
       enable = true;
       nssmdns4 = true;
@@ -111,7 +109,7 @@ in
     };
     flatpak.enable = true;
     fwupd.enable = true;
-    udev.packages = with pkgs; [ via sane-backends ];
+    udev.packages = with pkgs; [ via ];
     xserver = {
       xkb = {
         layout = "us";
@@ -176,8 +174,6 @@ in
 
     }; # pipewire
 
-    pulseaudio.support32Bit = true;
-
     greetd = {
       enable = true;
       settings = {
@@ -232,18 +228,6 @@ in
       easyeffects
       jujutsu
       kdePackages.dolphin # default file explorer
-      (import ./llama-dspine.nix {
-        inherit pkgs;
-        llamaCuda = ((import inputs.llama-nixpkgs {
-          inherit (pkgs) system;
-          config.allowUnfree = true;
-        }).llama-cpp.override { cudaSupport = true; }).overrideAttrs (old: {
-          # This machine's RTX 2070 SUPER is Turing (sm_75).
-          cmakeFlags = builtins.filter
-            (flag: !(pkgs.lib.hasPrefix "-DCMAKE_CUDA_ARCHITECTURES=" flag))
-            old.cmakeFlags ++ [ "-DCMAKE_CUDA_ARCHITECTURES=75" ];
-        });
-      })
       sane-backends
       simple-scan
       bottom
@@ -273,7 +257,7 @@ in
   hardware = {
     sane = {
       enable = true;
-      extraBackends = with pkgs; [ hplip sane-airscan sane-backends ];
+      extraBackends = with pkgs; [ hplip sane-airscan ];
     };
     nvidia = {
       open = false;
