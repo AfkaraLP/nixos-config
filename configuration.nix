@@ -7,6 +7,7 @@
 let
   # t3code 0.1.15 from NixOS/nixpkgs#589125; drop once it is merged.
   t3code = pkgs.callPackage ./pkgs/t3code/package.nix { };
+  t3codePort = 3773;
   omp = pkgs.stdenvNoCC.mkDerivation {
     pname = "omp";
     version = "19.3.0";
@@ -63,7 +64,10 @@ in
       };
     };
     nameservers = [ "1.1.1.1" "9.9.9.9" ];
-    firewall.interfaces."tailscale0".allowedTCPPorts = [ 22 ];
+    firewall.interfaces = {
+      "tailscale0".allowedTCPPorts = [ 22 t3codePort ];
+      "enp34s0".allowedTCPPorts = [ t3codePort ];
+    };
   }; # networking
 
   time.timeZone = "Europe/Berlin";
@@ -80,6 +84,7 @@ in
   users.users.afkara = {
     isNormalUser = true;
     description = "afkara";
+    linger = true; # Start user services (t3code) at boot, before login.
     extraGroups = [ "networkmanager" "wheel" "scanner" "lp" "dialout" ];
     packages = with pkgs; [ ];
     openssh.authorizedKeys.keys = lib.splitString "\n" (
@@ -193,6 +198,27 @@ in
 
   # Sunshine's NVENC needs libcuda.so.1, which lives outside Nix rpaths.
   systemd.user.services.sunshine.environment.LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+
+  # T3 Code server for other devices on the LAN and tailnet; pair with `t3 pair`.
+  # Replaces `t3 up`, whose downloaded runtime cannot run on NixOS.
+  systemd.user.services.t3code = {
+    description = "T3 Code server";
+    wantedBy = [ "default.target" ];
+    unitConfig.ConditionUser = "afkara";
+    # Agents need the normal user tools, not just the systemd defaults.
+    path = [
+      "/run/wrappers"
+      "/home/afkara/.nix-profile"
+      "/etc/profiles/per-user/afkara"
+      "/run/current-system/sw"
+    ];
+    serviceConfig = {
+      ExecStart = "${lib.getExe' t3code "t3"} serve --lan --port ${toString t3codePort}";
+      WorkingDirectory = "%h";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 
