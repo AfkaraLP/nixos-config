@@ -231,6 +231,7 @@ in
       ModelBouncingKeys=1
     '';
     systemPackages = with pkgs; [
+      awscli2
       t3code
       inputs.blud.packages.${pkgs.stdenv.hostPlatform.system}.default
       nvitop
