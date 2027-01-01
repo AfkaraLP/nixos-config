@@ -21,9 +21,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Wine -> native file drags for FL Studio; local checkout until published.
-    wine-native-dnd = {
-      url = "git+file:///home/afkara/projects/wine-native-dnd?ref=worktree-dnd-bridge";
+    # blud, a native app for T3 Code; fork until OneNoted/blud#6 is merged.
+    blud = {
+      url = "github:AfkaraLP/blud/nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

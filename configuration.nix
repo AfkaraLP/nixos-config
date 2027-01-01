@@ -85,7 +85,7 @@ in
     openssh.authorizedKeys.keys = lib.splitString "\n" (
       lib.removeSuffix "\n" (builtins.readFile (builtins.fetchurl {
         url = "https://github.com/AfkaraLP.keys";
-        sha256 = "0zwgvs6mfva4ilh40r3zvdvwh2ladfi0w91x7bq9shpnj6zvpjpf";
+        sha256 = "1y5g30yzshakm81lm6m3mqivlrxivsd6fjjpwv6nq17s6xgzb9ik";
       }))
     );
   }; # users.users.afkara
@@ -206,6 +206,7 @@ in
     '';
     systemPackages = with pkgs; [
       t3code
+      inputs.blud.packages.${pkgs.stdenv.hostPlatform.system}.default
       nvitop
       devenv
       proton-vpn-cli
